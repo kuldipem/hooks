@@ -1,0 +1,75 @@
+# Syncs direct commits/PRs from kuldipem/hooks back into kuldipem/VL via a Pull Request.
+# Requires repository secret VL_SYNC_TOKEN (PAT with Contents + Pull requests: write on kuldipem/VL).
+name: sync-to-vl
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    if: ${{ github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message, 'chore: mirror ') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout kuldipem/hooks
+        uses: actions/checkout@v6
+        with:
+          path: mirror-src
+          persist-credentials: false
+
+      - name: Checkout kuldipem/VL
+        uses: actions/checkout@v6
+        with:
+          repository: kuldipem/VL
+          token: ${{ secrets.VL_SYNC_TOKEN }}
+          path: vl-repo
+
+      - name: Sync package files into VL
+        run: |
+          rsync -a --delete \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='.gitignore' \
+            --exclude='node_modules' \
+            --exclude='dist' \
+            --exclude='storybook-static' \
+            --exclude='.storybook-cache' \
+            --exclude='package.json' \
+            --exclude='tsconfig.json' \
+            --exclude='release.config.js' \
+            mirror-src/ vl-repo/packages/hooks/
+
+      - name: Create or update PR in kuldipem/VL
+        env:
+          GH_TOKEN: ${{ secrets.VL_SYNC_TOKEN }}
+        run: |
+          cd vl-repo
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No changes to sync back to kuldipem/VL."
+            exit 0
+          fi
+
+          BRANCH="sync/hooks-mirror"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout -B "$BRANCH"
+          git add -A
+          git commit -m "chore(hooks): sync changes from kuldipem/hooks"
+          git push -f origin "$BRANCH"
+
+          EXISTING_PR=$(gh pr list --repo kuldipem/VL --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -z "$EXISTING_PR" ]; then
+            gh pr create \
+              --repo kuldipem/VL \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore(hooks): sync changes from kuldipem/hooks" \
+              --body "Automated reverse-sync of `@vedhaslabs/hooks` from `kuldipem/hooks` (${GITHUB_SHA::7})."$'\n\n'"> Note: `package.json`, `tsconfig.json`, and `release.config.js` are excluded to preserve monorepo `catalog:` and `workspace:` references. If dependencies changed in `kuldipem/hooks`, port them to `packages/hooks/package.json` manually."
+          else
+            echo "Updated existing PR #$EXISTING_PR"
+          fi

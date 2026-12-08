@@ -1,0 +1,68 @@
+{
+  "name": "@vedhaslabs/hooks",
+  "version": "1.0.0",
+  "description": "Framework-agnostic browser utilities and React hooks for VedhasLabs.",
+  "keywords": [
+    "browser",
+    "hooks",
+    "localstorage",
+    "react",
+    "utilities"
+  ],
+  "homepage": "https://github.com/kuldipem/hooks",
+  "bugs": {
+    "url": "https://github.com/kuldipem/hooks/issues"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Kuldip Pipaliya",
+    "email": "kuldipem@gmail.com",
+    "url": "https://kuldippipaliya.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kuldipem/hooks.git"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack",
+    "prepack": "pnpm run build",
+    "test": "vp test"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.0",
+    "@types/react": "^19.3.0",
+    "jsdom": "^27.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000",
+    "vite-plus": "1.7.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  }
+}
