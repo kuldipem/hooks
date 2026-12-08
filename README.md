@@ -56,7 +56,7 @@ pnpm --filter @vedhaslabs/hooks build
 pnpm --filter @vedhaslabs/hooks test
 ```
 
-`dist/` is produced by `vp pack` and is what npm consumers import.
+Workspace installs resolve the TypeScript source in `src/`, so a fresh clone does not need a build. `pnpm pack` and `pnpm publish` swap `exports` to `dist/`, which is what npm consumers import. `dist/` is gitignored.
 
 ## License
 
