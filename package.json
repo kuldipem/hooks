@@ -7,6 +7,7 @@
     "hooks",
     "localstorage",
     "react",
+    "typescript",
     "utilities"
   ],
   "homepage": "https://github.com/kuldipem/hooks",
@@ -26,17 +27,20 @@
   "files": [
     "dist",
     "LICENSE",
+    "README.md",
     "CHANGELOG.md"
   ],
   "type": "module",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
     },
     "./react": {
       "types": "./dist/react/index.d.ts",
-      "import": "./dist/react/index.js"
+      "import": "./dist/react/index.js",
+      "default": "./dist/react/index.js"
     }
   },
   "publishConfig": {
