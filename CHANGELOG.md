@@ -1,3 +1,10 @@
+## [@vedhaslabs/hooks-v1.0.1](https://github.com/kuldipem/VL/compare/@vedhaslabs/hooks@1.0.0...@vedhaslabs/hooks@1.0.1) (2026-12-09)
+
+### Bug Fixes
+
+- **hooks:** add a default export for bundlers ([77ec846](https://github.com/kuldipem/VL/commit/77ec8465f5527e292547ba828bab4bfdb6ff6547))
+- **hooks:** resolve workspace imports from TypeScript source ([11ea98b](https://github.com/kuldipem/VL/commit/11ea98b889ff73e35cc76bf850338e2b16429675))
+
 ## [@vedhaslabs/hooks-v1.0.1](https://github.com/kuldipem/VL/compare/@vedhaslabs/hooks@1.0.0...@vedhaslabs/hooks@1.0.1) (2026-12-08)
 
 ### Bug Fixes
