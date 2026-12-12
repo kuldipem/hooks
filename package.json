@@ -48,7 +48,8 @@
         "default": "./dist/react/index.js"
       }
     },
-    "access": "public"
+    "access": "restricted",
+    "registry": "https://npm.pkg.github.com"
   },
   "scripts": {
     "build": "vp pack",
